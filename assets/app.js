@@ -1,10 +1,11 @@
 /* 카드 렌더링 · 필터 · 상세 모달 (두 페이지 공용) */
 (function () {
   const P = window.PROJECTS;
+  const EN = document.documentElement.lang === 'en';
   const LINK = {
-    demo: ['fa-solid fa-arrow-up-right-from-square', '라이브 데모'],
+    demo: ['fa-solid fa-arrow-up-right-from-square', EN ? 'Live demo' : '라이브 데모'],
     github: ['fa-brands fa-github', 'GitHub'],
-    slides: ['fa-solid fa-file-powerpoint', '발표자료']
+    slides: ['fa-solid fa-file-powerpoint', EN ? 'Slides' : '발표자료']
   };
   const linksHTML = (p, cls) => p.links && p.links.length
     ? `<div class="${cls}">${p.links.map((l) => `<a href="${l.u}" target="_blank" rel="noopener"><i class="${LINK[l.t][0]}" aria-hidden="true"></i>${LINK[l.t][1]}</a>`).join('')}</div>` : '';
@@ -73,7 +74,7 @@
       if (s.items) h += ul(s.items);
       if (s.steps) h += s.steps.map((st) => `<div class="m-step"><h4>${esc(st.t)}</h4>${ul(st.items)}${st.chart || ''}</div>`).join('');
     });
-    if (d.image2) h += figs2(d, `${d.title} 상세`);
+    if (d.image2) h += figs2(d, `${d.title} ${EN ? 'detail' : '상세'}`);
     if (d.stack && d.stack.length) h += `<h3>Tools</h3><div class="m-chips">${d.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>`;
     return h;
   }
